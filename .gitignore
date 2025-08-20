@@ -1,0 +1,101 @@
+local UIS = game:GetService("UserInputService")
+
+local function dragify(frame)
+    local dragToggle = nil
+    local dragInput = nil
+    local dragStart = nil
+    local startPos = nil
+
+    local function update(input)
+        local delta = input.Position - dragStart
+        frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
+                                   startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragToggle = true
+            dragStart = input.Position
+            startPos = frame.Position
+
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragToggle = false
+                end
+            end)
+        end
+    end)
+
+    frame.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+        if input == dragInput and dragToggle then
+            update(input)
+        end
+    end)
+end
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("Inverted Hub, 6vmzz.", "Midnight")
+
+-- MAIN
+local Main = Window:NewTab("Just A Baseplate")
+local MainSection = Main:NewSection("Inverted Just A Baseplate Scripts")
+
+MainSection:NewButton("Fling Big Parts FE", "only for just a baseplate", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/HilalWare-Official/adam-ak-ll-ism-yok/refs/heads/main/kod%20birle%C5%9Ftiriciiiii.luau",true))()
+end)
+
+MainSection:NewButton("FE Rectangles", "awesome", function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Just-a-baseplate.-Unlisted-FE-Rectangles-48392"))()
+end)
+
+MainSection:NewButton("6vmzz's Modded HatHub", "only for just a baseplate", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/inkdupe/hat-scripts/refs/heads/main/updatedhathub.lua"))()
+end)
+
+MainSection:NewButton("Server Admin FE", "only for just a baseplate", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/ONEReverseCard/My-Scripts/main/Netless%20Server%20Admin.md"))()
+end)
+
+MainSection:NewButton("Portal Gun", "only for just a baseplate", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/inkdupe/hat-scripts/refs/heads/main/portalgun.lua"))()
+end)
+
+MainSection:NewButton("Jiggle Physics", "only for just a baseplate", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/inkdupe/hat-scripts/refs/heads/main/physics.lua"))()
+end)
+
+-- Chat Bypassers
+local ChatBypassers = Window:NewTab("Chat Bypassers")
+local ChatBypassersSection = ChatBypassers:NewSection("Chat Bypassers")
+
+ChatBypassersSection:NewButton("UserCreated, Key Is: oncemore", "oncemore is key", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/randomizedcomponent/UC/refs/heads/main/3307468c285f4fe535fb5d87b4b053e6.lua"))()
+end)
+
+-- Hubs
+local StealABrainrot = Window:NewTab("Steal A Brainrot")
+local StealABrainrotSection = StealABrainrot:NewSection("Steal A Brainrot")
+
+StealABrainrotSection:NewButton("Brainrot Finder", "finds stuff", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/nareskifilmov-sketch/ScriptByGnill/refs/heads/main/Code.txt'))()
+end)
+
+StealABrainrotSection:NewButton("BrainrotHub", "idk lmaooo", function()
+    loadstring(game:HttpGet("https://e-vil.com/anbu/awin.lua"))()
+end)
+
+game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync("made by inverted NOW LOADING INVERTED HUB MUAHAHAHHAHAHAAH")
+
+-- Hubs
+local Hubs = Window:NewTab("Hubs")
+local HubsSection = Hubs:NewSection("Hubs")
+
+HubsSection:NewButton("FE Player Hub", "A ROBLOX Hub.", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/6vmzz/E/refs/heads/main/.gitignore"))()
+end)
